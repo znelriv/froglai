@@ -1,0 +1,27 @@
+[project]
+name = "backend"
+version = "0.1.0"
+description = "FrogLAI backend"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "audioop-lts>=0.2.2",
+    "bcrypt>=5.0.0",
+    "dotenv>=0.9.9",
+    "fastapi[standard]>=0.120.0",
+    "groq>=0.15.0",
+    "gtts>=2.5.0",
+    "mem0ai>=1.0.2",
+    "numpy>=2.0.0",
+    "psycopg2>=2.9.11",
+    "pydantic>=2.12.3",
+    "pydantic-ai>=0.1.0",
+    "pydub>=0.25.0",
+    "pyjwt>=2.10.1",
+    "python-dotenv>=1.1.1",
+    "rich>=14.2.0",
+    "sentence-transformers>=5.2.1",
+    "sqlmodel>=0.0.27",
+    "uvicorn[standard]>=0.38.0",
+    "websockets>=15.0.1",
+]

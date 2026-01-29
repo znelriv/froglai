@@ -1,0 +1,20 @@
+{
+	"version": "0.2.0",
+
+	"configurations": [
+		{
+			"name": "Debug Frontend",
+			"type": "chrome",
+			"request": "launch",
+			"url": "https://localhost:3000",
+			"sourceMaps": true,
+			"skipFiles": ["${workspaceFolder:frontend}/node_modules/**"],
+			"sourceMapPathOverrides": {
+				"/@fs/*": "/*",
+				"/src/*": "${webRoot}/src/*",
+				"/*": "${webRoot}/*",
+				"*": "${webRoot}/*"
+			}
+		}
+	]
+}

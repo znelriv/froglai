@@ -1,0 +1,64 @@
+services:
+  db:
+    image: pgvector/pgvector:pg18-trixie
+    ports:
+      - 5432:5432
+    volumes:
+      - db-data:/var/lib/postgresql
+    environment:
+      - POSTGRES_DB=${POSTGRES_DB?Variable not set}
+      - POSTGRES_USER=${POSTGRES_USER?Variable not set}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD?Variable not set}
+    
+  pgadmin:
+    image: dpage/pgadmin4:9.9
+    depends_on:
+      - db
+    ports:
+      - 8888:80
+    environment:
+      - PGADMIN_DEFAULT_EMAIL=${PGADMIN_DEFAULT_EMAIL?Variable not set}
+      - PGADMIN_DEFAULT_PASSWORD=${PGADMIN_DEFAULT_PASSWORD?Variable not set}
+
+  backend:
+    build: ./backend
+    depends_on:
+      - db
+    env_file:
+      - .env
+      - .env.local
+    environment:
+      - BACKEND_PORT=${BACKEND_PORT?Variable not set}
+      - POSTGRES_DB=${POSTGRES_DB?Variable not set}
+      - POSTGRES_USER=${POSTGRES_USER?Variable not set}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD?Variable not set}
+      - POSTGRES_SERVER=db
+      - PGADMIN_DEFAULT_EMAIL=${PGADMIN_DEFAULT_EMAIL?Variable not set}
+      - PGADMIN_DEFAULT_PASSWORD=${PGADMIN_DEFAULT_PASSWORD?Variable not set}
+      - CORS_ORIGINS=${CORS_ORIGINS?Variable not set}
+      - ACCESS_TOKEN_EXPIRE_MINUTES=${ACCESS_TOKEN_EXPIRE_MINUTES?Variable not set}
+      - REFRESH_TOKEN_EXPIRE_DAYS=${REFRESH_TOKEN_EXPIRE_DAYS?Variable not set}
+      - FROGLEE_LLM_MODEL=${FROGLEE_LLM_MODEL?Variable not set}
+      - TRANSLATOR_MODEL=${TRANSLATOR_MODEL?Variable not set}
+      - MEM0_LLM_MODEL=${MEM0_LLM_MODEL?Variable not set}
+      - MEM0_EMBEDDER_MODEL=${MEM0_EMBEDDER_MODEL?Variable not set}
+      - MEM0_EMBEDDER_DIMS=${MEM0_EMBEDDER_DIMS?Variable not set}
+      - DEBUG_LOGGING=${DEBUG_LOGGING?Variable not set}
+      - SAMPLE_RATE=${SAMPLE_RATE?Variable not set}
+      - JWT_SECRET_KEY=${JWT_SECRET_KEY?Variable not set}
+      - GROQ_API_KEY=${GROQ_API_KEY?Variable not set}
+
+  frontend:
+    build: ./frontend
+    depends_on:
+      - backend
+    ports:
+      - 80:80
+      - 443:443
+
+    environment:
+      - BACKEND_PORT=4000
+      - SAMPLE_RATE=${SAMPLE_RATE?Variable not set}
+
+volumes:
+  db-data:

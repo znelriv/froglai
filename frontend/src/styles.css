@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+@theme {
+  --color-green-darker: #647449;
+  --color-green-dark: #a1b06d;
+  --color-green-light: #c5d89d;
+  --color-yellow: #f7f4e6;
+  --color-pink: #ce80af;
+  --color-gray-dark: #364153;
+  --color-gray-light: #89909d;
+  --color-error: #f99a7d;
+  --color-success: #47d68c;
+}
+
+@layer components {
+  * {
+    font-family: "DynaPuff", "ZCOOL KuaiLe", system-ui;
+    font-optical-sizing: auto;
+    font-weight: 400;
+    font-style: normal;
+    font-variation-settings: "wdth" 100;
+    @apply text-yellow tracking-wide;
+  }
+
+  input[type="text"],
+  input[type="email"],
+  input[type="password"] {
+    @apply rounded-lg bg-green-light px-4 py-2 text-gray-dark placeholder-gray-light transition-colors focus:border-pink focus:outline-pink;
+  }
+
+  input:autofill,
+  input:-webkit-autofill,
+  input:-webkit-autofill:focus,
+  input:-webkit-autofill:hover {
+    -webkit-box-shadow: 0 0 0 1000px var(--color-green-light) inset;
+    -webkit-text-fill-color: var(--color-gray-dark);
+  }
+
+  input[type="checkbox"] {
+    @apply h-4 w-6 rounded appearance-none bg-green-light focus:border-pink focus:outline-pink transition-[filter] hover:brightness-110 active:brightness-80 hover:cursor-pointer relative;
+  }
+
+  input[type="checkbox"]::after {
+    content: "";
+    @apply absolute inset-[15%] bg-pink rounded scale-0;
+  }
+
+  input[type="checkbox"]:checked::after {
+    @apply scale-100;
+  }
+
+  label {
+    @apply text-sm font-medium;
+  }
+
+  a {
+    @apply underline hover:brightness-110 active:brightness-80;
+  }
+
+  .button {
+    @apply rounded-lg bg-pink px-4 py-2.5 font-medium transition-[filter] hover:brightness-110 active:brightness-80 hover:cursor-pointer;
+  }
+
+  .form-error {
+    @apply text-error text-sm;
+  }
+
+  .form-success {
+    @apply text-success text-sm;
+  }
+}
